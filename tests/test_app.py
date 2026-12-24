@@ -2,11 +2,15 @@
 
 from __future__ import annotations
 
+from pathlib import Path
+
 from streamlit.testing.v1 import AppTest
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
 
 def make_app() -> AppTest:
-    return AppTest.from_file("app.py", default_timeout=180).run()
+    return AppTest.from_file(str(PROJECT_ROOT / "app.py"), default_timeout=180).run()
 
 
 def control(app: AppTest, kind: str, key: str):

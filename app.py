@@ -35,8 +35,32 @@ st.set_page_config(
 )
 st.markdown("""<style>
 [data-testid="stMainBlockContainer"]{padding-top:3.75rem!important}
-.simulation-label{display:inline-flex;align-items:center;width:fit-content;max-width:100%;color:#42DCE8;background:rgba(66,220,232,.08);border:1px solid rgba(66,220,232,.35);border-radius:999px;padding:7px 16px;font-size:11px;line-height:1.4;font-weight:700;letter-spacing:1.25px;text-transform:uppercase;white-space:normal;overflow-wrap:anywhere;margin:0 0 20px}
-h1{color:#F8FAFC!important;font-size:clamp(24px,4vw,44px)!important;font-weight:800!important;line-height:1.18!important;margin:0 0 8px!important}
+.simulation-label {
+    display:inline-flex;
+    align-items:center;
+    width:fit-content;
+    max-width:100%;
+    color:#42DCE8;
+    background:rgba(66,220,232,.08);
+    border:1px solid rgba(66,220,232,.35);
+    border-radius:999px;
+    padding:7px 16px;
+    font-size:11px;
+    line-height:1.4;
+    font-weight:700;
+    letter-spacing:1.25px;
+    text-transform:uppercase;
+    white-space:normal;
+    overflow-wrap:anywhere;
+    margin:0 0 20px;
+}
+h1 {
+    color:#F8FAFC!important;
+    font-size:clamp(24px,4vw,44px)!important;
+    font-weight:800!important;
+    line-height:1.18!important;
+    margin:0 0 8px!important;
+}
 </style>""",unsafe_allow_html=True)
 st.markdown(
     """
@@ -269,7 +293,9 @@ with st.sidebar:
         "Movement slip",
         options=[0.0, 0.05, 0.10, 0.15, 0.20, 0.25, 0.30, 0.35, 0.40, 0.45, 0.50],
         key="slip",
-        format_func=lambda value: f"{value:.0%}",
+        format_func=lambda value: (
+            value if isinstance(value, str) and value.endswith("%") else f"{float(value):.0%}"
+        ),
         help="Probability of replacing the chosen action with one of its two perpendicular actions.",
     )
     st.button(
